@@ -6,8 +6,8 @@ import naroShot from "@/media/naro.png";
 export type ProjectStackItem = { layer: string; tech: string };
 
 /**
- * Fonte única dos projetos reais. Consumida pela home, pela ficha e pelo deck
- * da Embraer — assim o mesmo projeto nunca aparece com dois textos diferentes.
+ * Fonte única dos projetos reais consumida pela home — assim o mesmo projeto
+ * nunca aparece com dois textos diferentes.
  */
 export type SiteProject = {
   id: string;
@@ -16,6 +16,8 @@ export type SiteProject = {
   kind: { pt: string; en: string };
   /** O que o projeto é, em uma linha. */
   summary: { pt: string; en: string };
+  /** Chamada curta de impacto, exibida em destaque no card. */
+  impact: { pt: string; en: string };
   /** Tecnologias por camada, quando o projeto é multiplataforma. */
   stack: ProjectStackItem[];
   /** Captura de tela, exibida nos cards. */
@@ -26,28 +28,14 @@ export type SiteProject = {
 
 export const siteProjects: SiteProject[] = [
   {
-    id: "comparador",
-    name: "Comparador de Petições Jurídicas",
-    kind: { pt: "Módulo do sistema", en: "System module" },
-    summary: {
-      pt: "Módulo do sistema da Prefeitura: converte petições e defesas em vetores e compara por cálculo matemático.",
-      en: "Module of the City Hall system: turns petitions and defenses into vectors and compares them mathematically.",
-    },
-    stack: [
-      { layer: "Linguagem", tech: "Python" },
-      { layer: "NLP", tech: "spaCy · vetorização" },
-    ],
-    image: comparadorShot,
-    href: "https://github.com/miqc/comparador-de-peticoes",
-  },
-  {
     id: "distrito",
     name: "Distrito Financeiro",
-    kind: { pt: "Projeto de cliente", en: "Client project" },
+    kind: { pt: "Automação para cliente", en: "Client automation" },
     summary: {
-      pt: "Aplicação financeira da Barbearia Distrito, com autenticação centralizada em uma API Node.",
-      en: "Financial app for Barbearia Distrito, with authentication centralized in a Node API.",
+      pt: "A operação financeira da Barbearia Distrito no automático: lançamentos, despesas e catálogo em um só sistema, com API Node autenticada e deploy em Docker.",
+      en: "Barbearia Distrito's finances on autopilot: entries, expenses, and catalog in one system, with an authenticated Node API and Docker deployment.",
     },
+    impact: { pt: "Rotina financeira no automático", en: "Finance routine on autopilot" },
     stack: [
       { layer: "Frontend", tech: "TypeScript · Vite" },
       { layer: "Backend", tech: "Node sem framework" },
@@ -58,13 +46,30 @@ export const siteProjects: SiteProject[] = [
     href: "https://github.com/miqc/financeiro-distrito",
   },
   {
+    id: "comparador",
+    name: "Comparador de Petições Jurídicas",
+    kind: { pt: "Módulo de IA", en: "AI module" },
+    summary: {
+      pt: "IA que lê petições e defesas inteiras e entrega a comparação em segundos: o que levava horas de leitura manual vira cálculo vetorial.",
+      en: "AI that reads entire petitions and defenses and delivers the comparison in seconds: hours of manual reading become vector math.",
+    },
+    impact: { pt: "Horas de leitura → segundos", en: "Hours of reading → seconds" },
+    stack: [
+      { layer: "Linguagem", tech: "Python" },
+      { layer: "NLP", tech: "spaCy · vetorização" },
+    ],
+    image: comparadorShot,
+    href: "https://github.com/miqc/comparador-de-peticoes",
+  },
+  {
     id: "naro",
     name: "NARO",
-    kind: { pt: "Projeto pessoal", en: "Personal project" },
+    kind: { pt: "Browser em Rust", en: "Rust browser" },
     summary: {
-      pt: "Navegador totalmente escrito em Rust, em desenvolvimento. Feito para ser rápido, seguro e otimizado.",
-      en: "Browser written entirely in Rust, in development. Built to be fast, secure, and optimized.",
+      pt: "Navegador escrito 100% em Rust, sem Chromium e com engine própria — feito para ser rápido, seguro e leve no consumo de memória.",
+      en: "A browser written 100% in Rust, no Chromium and with its own engine — built to be fast, secure, and light on memory.",
     },
+    impact: { pt: "Engine 100% própria", en: "100% own engine" },
     stack: [
       { layer: "Linguagem", tech: "Rust" },
       { layer: "Status", tech: "Em desenvolvimento" },

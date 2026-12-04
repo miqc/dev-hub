@@ -146,46 +146,52 @@ export function Portfolio() {
           <div className="mt-12 grid gap-5 lg:grid-cols-3">
             {siteProjects.map((project, index) => (
               <Reveal key={project.id} delay={index * 0.08}>
-                <article className="project-card group flex h-full flex-col overflow-hidden rounded-3xl border border-white/[0.08] bg-[#0d1420]">
-                  <div className="relative aspect-[16/9] overflow-hidden border-b border-white/[0.06] bg-[#0a101b]">
+                <article className="project-card group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0d1420] transition-colors duration-300 hover:border-blue-400/30">
+                  <div className="relative aspect-[16/10] overflow-hidden border-b border-white/[0.06] bg-[#0a101b]">
                     <Image
                       src={project.image}
                       alt={`Captura de tela de ${project.name}`}
                       fill
                       unoptimized
                       sizes="(max-width: 1024px) 92vw, 30vw"
-                      className="object-cover object-top transition duration-500 group-hover:scale-[1.02]"
+                      className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                     />
+                    <span className="absolute left-4 top-4 grid size-7 place-items-center rounded-md border border-white/[0.08] bg-[#080c14]/75 font-mono text-[10px] tracking-[.08em] text-slate-400 backdrop-blur-sm">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
                   </div>
 
                   <div className="flex flex-1 flex-col p-6">
-                    <p className="text-[10px] font-bold uppercase tracking-[.2em] text-blue-400/80">
+                    <p className="text-[10px] font-semibold uppercase tracking-[.2em] text-slate-500">
                       {project.kind[language]}
                     </p>
                     <h3 className="mt-2 font-display text-xl font-semibold text-white">{project.name}</h3>
+
+                    <p className="mt-3 flex items-center gap-2.5 text-[13px] font-medium text-blue-300">
+                      <span className="h-px w-4 bg-blue-400/60" aria-hidden="true" />
+                      {project.impact[language]}
+                    </p>
+
                     <p className="mt-3 flex-1 text-sm leading-7 text-slate-400">{project.summary[language]}</p>
 
-                    <div className="mt-5 flex flex-wrap gap-x-3 gap-y-1.5">
+                    <p className="mt-5 font-mono text-[10px] tracking-[.05em] text-slate-500">
                       {project.stack
                         .flatMap((item) => item.tech.split("·").map((tech) => tech.trim()))
-                        .map((tech) => (
-                          <span key={tech} className="text-[11px] font-semibold text-blue-400">
-                            #{tech.replaceAll(" ", "")}
-                          </span>
-                        ))}
-                    </div>
+                        .join(" · ")}
+                    </p>
 
-                    <div className="mt-6 flex items-center gap-5 border-t border-white/[0.06] pt-5">
-                      <a
-                        href={project.href ?? GITHUB_URL}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="flex items-center gap-2 text-xs font-semibold text-slate-300 transition hover:text-white"
-                      >
+                    <a
+                      href={project.href ?? GITHUB_URL}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mt-6 flex items-center justify-between border-t border-white/[0.06] pt-4 text-xs font-semibold text-slate-400 transition hover:text-white"
+                    >
+                      <span className="inline-flex items-center gap-2">
                         <Github size={15} />
                         {t.projects.source}
-                      </a>
-                    </div>
+                      </span>
+                      <ArrowUpRight size={14} className="text-slate-600 transition-colors group-hover:text-blue-400" />
+                    </a>
                   </div>
                 </article>
               </Reveal>
