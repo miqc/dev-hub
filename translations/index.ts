@@ -63,10 +63,10 @@ const pt = {
       },
       {
         label: "Formação",
-        title: "Duas graduações em paralelo",
+        title: "Dois cursos de graduação em paralelo",
         org: "UNIP · UNICIVE",
         detail:
-          "Análise e Desenvolvimento de Sistemas no último semestre, e Inteligência Artificial iniciando agora.",
+          "Análise e Desenvolvimento de Sistemas concluído, e Inteligência Artificial em andamento.",
       },
       {
         label: "Prática",
