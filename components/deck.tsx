@@ -7,14 +7,11 @@ import { ArrowLeft, ArrowRight, Globe, Github, Linkedin, Mail, Maximize, Minimiz
 import Link from "next/link";
 import Image from "next/image";
 import { CodeField, CodeFieldStatic } from "@/components/ui/code-field";
-import { EmbraerLogo } from "@/components/ui/embraer-logo";
+import { DkfLogo } from "@/components/ui/dkf-logo";
 import { HeroPortrait } from "@/components/ui/hero-portrait";
-import { deckSlides, formatClock, type DeckSlide, type LanguageSkill } from "@/lib/embraer-deck";
-import { culturePillars } from "@/lib/culture-pillars";
+import { FlowDiagram } from "@/components/deck-flow";
+import { deckSlides, formatClock, type DeckSlide } from "@/lib/deck";
 import { EMAIL, GITHUB_URL, LINKEDIN_URL, PORTFOLIO_URL } from "@/lib/profile";
-
-/** Escala oficial do documento: básico, intermediário, avançado, fluente. */
-const LEVEL_SCALE: LanguageSkill["level"][] = ["Básico", "Intermediário", "Avançado", "Fluente"];
 
 const targetSeconds = (slide: DeckSlide) => slide.seconds;
 
@@ -40,7 +37,7 @@ function SlideFrame({ slide, live }: { slide: DeckSlide; live: boolean }) {
           <span className="hidden h-px w-8 shrink-0 bg-blue-400/70 sm:inline-block" aria-hidden="true" />
           <span className="truncate">{slide.kicker}</span>
         </p>
-        <EmbraerLogo className="h-2.5 w-auto shrink-0 text-slate-500 sm:h-3.5" />
+        <DkfLogo className="text-[10px] text-slate-500 sm:text-xs" />
       </header>
 
       <div className="flex flex-1 flex-col justify-center py-8">
@@ -127,63 +124,24 @@ function SlideFrame({ slide, live }: { slide: DeckSlide; live: boolean }) {
 
         {slide.kind === "axis" ? (
           <div className="flex flex-1 flex-col">
-            <h1 className="font-display text-[clamp(1.9rem,5.2vw,4.25rem)] font-semibold leading-[1] tracking-[-0.05em] text-white">
+            <h1
+              className={`font-display font-semibold leading-[1] tracking-[-0.05em] text-white ${
+                slide.flow
+                  ? "text-[clamp(1.4rem,2.8vw,2.15rem)]"
+                  : "text-[clamp(1.9rem,5.2vw,4.25rem)]"
+              }`}
+            >
               {slide.headline}
             </h1>
-            <p className="mt-3 hidden max-w-4xl text-[clamp(.72rem,1.1vw,.88rem)] leading-relaxed text-slate-500 sm:block">
-              {slide.prompt}
-            </p>
+            {slide.prompt ? (
+              <p className="mt-3 hidden max-w-4xl text-[clamp(.72rem,1.1vw,.88rem)] leading-relaxed text-slate-500 sm:block">
+                {slide.prompt}
+              </p>
+            ) : null}
 
-            {slide.languages?.length ? (
-              <div className="mt-5 flex flex-1 flex-col gap-6 sm:mt-7 sm:gap-9">
-                {slide.languages.map((lang, position) => (
-                  <section
-                    key={lang.name}
-                    className={`flex flex-1 flex-col ${position > 0 ? "border-t border-white/[0.06] pt-5 sm:pt-7" : ""}`}
-                  >
-                    <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                      <h2 className="font-display text-[clamp(1.1rem,1.8vw,1.4rem)] font-medium text-white">
-                        {lang.name}
-                      </h2>
-                      {lang.summary ? (
-                        <p className="text-[clamp(.75rem,1.05vw,.88rem)] leading-snug text-slate-500">
-                          {lang.summary}
-                        </p>
-                      ) : null}
-                    </div>
-
-                    <div className="language-skills mt-4 flex-1 border-t border-white/[0.09]">
-                      {lang.skills.map((skill) => {
-                        const step = LEVEL_SCALE.indexOf(skill.level);
-                        return (
-                          <div key={skill.label} className="lang-skill py-3 sm:py-4">
-                            <p className="lang-skill-label text-[12px] text-slate-500">{skill.label}</p>
-
-                            <p className="lang-skill-level mt-2 font-display text-[clamp(1rem,2.3vw,1.75rem)] font-medium leading-none tracking-[-0.03em] text-white sm:mt-3">
-                              {skill.level}
-                            </p>
-
-                            <div className="lang-skill-meter mt-2 sm:mt-3">
-                              <div className="flex gap-1.5" aria-hidden="true">
-                                {LEVEL_SCALE.map((level, position) => (
-                                  <span
-                                    key={level}
-                                    className={`h-0.5 flex-1 ${
-                                      position <= step ? "bg-white/70" : "bg-white/[0.12]"
-                                    }`}
-                                  />
-                                ))}
-                              </div>
-                              <p className="mt-1.5 text-[10px] text-slate-600 sm:mt-2">
-                                {step + 1} de {LEVEL_SCALE.length}
-                              </p>
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </section>
-                ))}
+            {slide.flow ? (
+              <div className="mt-3 flex flex-1 flex-col">
+                <FlowDiagram flow={slide.flow} live={live} />
               </div>
             ) : slide.projects?.length ? (
               <div className="project-list mt-6 grid content-center gap-3 sm:grid-cols-3">
@@ -237,37 +195,6 @@ function SlideFrame({ slide, live }: { slide: DeckSlide; live: boolean }) {
                     </Card>
                   );
                 })}
-              </div>
-            ) : slide.pillarChoice ? (
-              <div className="mt-7 flex flex-1 flex-col justify-center">
-                <ul className="pillar-grid">
-                  {culturePillars.map((pillar) => {
-                    const chosen = pillar.id === slide.pillarChoice?.chosenId;
-                    return (
-                      <li
-                        key={pillar.id}
-                        className={`flex aspect-square flex-col justify-between rounded-xl border p-5 ${
-                          chosen ? "border-blue-400/60 bg-blue-500/[0.08]" : "border-white/[0.08] bg-white/[0.02]"
-                        }`}
-                      >
-                        <span
-                          className={`font-display text-[11px] tabular-nums ${
-                            chosen ? "text-blue-300" : "text-slate-600"
-                          }`}
-                        >
-                          {String(pillar.index).padStart(2, "0")}
-                        </span>
-                        <span
-                          className={`font-display text-[clamp(.9rem,1.45vw,1.3rem)] font-medium leading-snug ${
-                            chosen ? "text-white" : "text-slate-500"
-                          }`}
-                        >
-                          {pillar.label}
-                        </span>
-                      </li>
-                    );
-                  })}
-                </ul>
               </div>
             ) : slide.competences?.length ? (
               <div className="competence-block flex flex-1 flex-col justify-center">
@@ -375,17 +302,6 @@ function SlideFrame({ slide, live }: { slide: DeckSlide; live: boolean }) {
                 <ul className="mt-9 flex flex-wrap gap-x-5 gap-y-2.5 text-[clamp(.7rem,1vw,.88rem)] text-slate-400">
                   <li>
                     <a
-                      href={PORTFOLIO_URL}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-2 transition hover:text-white"
-                    >
-                      <Globe size={15} className="shrink-0 text-slate-500" aria-hidden="true" />
-                      miuc.dev
-                    </a>
-                  </li>
-                  <li>
-                    <a
                       href={`mailto:${EMAIL}`}
                       className="inline-flex items-center gap-2 transition hover:text-white"
                     >
@@ -429,14 +345,14 @@ function SlideFrame({ slide, live }: { slide: DeckSlide; live: boolean }) {
   );
 }
 
-export function EmbraerDeck() {
+export function Deck() {
   const [index, setIndex] = useState(0);
   const [fullscreen, setFullscreen] = useState(false);
   // A cópia de impressão são 9 slides escondidos — só existe quando há intenção de imprimir.
   const [printing, setPrinting] = useState(false);
   const reduceMotion = useReducedMotion();
 
-  // Deep link: /embraer/slides#s4 abre no slide 4, inclusive em navegação client-side.
+  // Deep link: /dkf-digital/slides#s4 abre no slide 4, inclusive em navegação client-side.
   useEffect(() => {
     const apply = () => {
       const found = deckSlides.findIndex((slide) => slide.id === window.location.hash.replace("#", ""));

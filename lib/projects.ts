@@ -7,7 +7,7 @@ export type ProjectStackItem = { layer: string; tech: string };
 
 /**
  * Fonte única dos projetos reais. Consumida pela home, pela ficha e pelo deck
- * da Embraer — assim o mesmo projeto nunca aparece com dois textos diferentes.
+ * de apresentação — assim o mesmo projeto nunca aparece com dois textos diferentes.
  */
 export type SiteProject = {
   id: string;
@@ -27,7 +27,7 @@ export type SiteProject = {
 export const siteProjects: SiteProject[] = [
   {
     id: "comparador",
-    name: "Comparador de Petições Jurídicas",
+    name: "Sistema de Automação Jurídica",
     kind: { pt: "Módulo do sistema", en: "System module" },
     summary: {
       pt: "Módulo do sistema da Prefeitura: converte petições e defesas em vetores e compara por cálculo matemático.",

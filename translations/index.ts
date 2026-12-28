@@ -8,7 +8,7 @@ const pt = {
     experience: "Experiência",
     contact: "Contato",
     menu: "Abrir menu",
-    embraer: "Embraer",
+    dkf: "DKF Digital",
   },
   hero: {
     eyebrow: "Olá, eu sou",
@@ -106,7 +106,7 @@ const en: typeof pt = {
     experience: "Experience",
     contact: "Contact",
     menu: "Open menu",
-    embraer: "Embraer",
+    dkf: "DKF Digital",
   },
   hero: {
     eyebrow: "Hello, I am",

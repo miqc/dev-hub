@@ -393,13 +393,6 @@ a {
     gap: 3.5rem;
   }
 
-  /* Grades de 3 colunas também não disparam breakpoint no print. */
-  .pillar-others {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    column-gap: 1.75rem;
-  }
-
   .deck-cols-2 {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -420,33 +413,28 @@ a {
 
 /* Colunas editoriais: fio vertical no desktop, fio horizontal empilhado no mobile. */
 .deck-cols-2,
-.deck-cols-3,
-.language-skills {
+.deck-cols-3 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.deck-cols-3,
-.language-skills {
+.deck-cols-3 {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 @media (min-width: 701px) {
   .deck-cols-2 > *,
-  .deck-cols-3 > *,
-  .language-skills > * {
+  .deck-cols-3 > * {
     padding-right: 2.5rem;
   }
 
   .deck-cols-2 > *:last-child,
-  .deck-cols-3 > *:last-child,
-  .language-skills > *:last-child {
+  .deck-cols-3 > *:last-child {
     padding-right: 0;
   }
 
   .deck-cols-2 > * + *,
-  .deck-cols-3 > * + *,
-  .language-skills > * + * {
+  .deck-cols-3 > * + * {
     border-left: 1px solid rgb(255 255 255 / 0.09);
     padding-left: 2.5rem;
   }
@@ -454,25 +442,18 @@ a {
 
 @media (max-width: 700px) {
   .deck-cols-2,
-  .deck-cols-3,
-  .language-skills {
+  .deck-cols-3 {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .deck-cols-2 > *,
-  .deck-cols-3 > *,
-  .language-skills > * {
+  .deck-cols-3 > * {
     padding-left: 0;
     padding-block: 0.75rem;
   }
 
-  .language-skills {
-    gap: 0;
-  }
-
   .deck-cols-2 > * + *,
-  .deck-cols-3 > * + *,
-  .language-skills > * + * {
+  .deck-cols-3 > * + * {
     border-top: 1px solid rgb(255 255 255 / 0.09);
   }
 }
@@ -544,62 +525,6 @@ a {
   }
 }
 
-/* Pilar: cinco cards quadrados, um por pilar. */
-.pillar-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
-}
-
-@media (min-width: 701px) {
-  .pillar-grid {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
-}
-
-/* No mobile, cinco quadrados lado a lado não cabem: 2 colunas já ocupam 3 linhas. */
-@media (max-width: 700px) {
-  .pillar-grid {
-    gap: 0.5rem;
-  }
-
-  .pillar-grid li {
-    aspect-ratio: auto;
-    min-height: 4.5rem;
-    padding: 0.65rem;
-  }
-
-  .pillar-grid li span:last-child {
-    font-size: 0.72rem;
-    line-height: 1.25;
-  }
-}
-
-/* Idioma no mobile: cada habilidade vira uma linha compacta, sem medidor. */
-@media (max-width: 700px) {
-  .lang-skill {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 1rem;
-    border-bottom: 1px solid rgb(255 255 255 / 0.06);
-    padding-block: 0.55rem;
-  }
-
-  .lang-skill:last-child {
-    border-bottom: 0;
-  }
-
-  .lang-skill-level {
-    margin-top: 0;
-    font-size: 1rem;
-  }
-
-  .lang-skill-meter {
-    display: none;
-  }
-}
-
 /* Deck de slides: exportação para PDF com um slide por página 16:9. */
 @page {
   size: 1280px 720px;
@@ -659,13 +584,6 @@ a {
     grid-template-columns: 1.05fr 0.95fr;
     align-items: center;
     gap: 3.5rem;
-  }
-
-  /* Grades de 3 colunas também não disparam breakpoint no print. */
-  .pillar-others {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    column-gap: 1.75rem;
   }
 
   .deck-cols-2 {
@@ -732,15 +650,9 @@ a {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
 
-  .deck-cols-3,
-  .language-skills {
+  .deck-cols-3 {
     display: grid !important;
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  }
-
-  .pillar-grid {
-    display: grid !important;
-    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
   }
 
   .project-list {
@@ -751,15 +663,6 @@ a {
 
   .project-list .deck-project {
     flex-direction: column !important;
-  }
-
-  .lang-skill {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .lang-skill-meter {
-    display: block;
   }
 
   /* O bloco de competências é centralizado pelo flex da versão interativa;
@@ -794,5 +697,37 @@ a {
 
   [class*="blur-["] {
     filter: blur(50px) !important;
+  }
+}
+
+/* Diagrama de automação: microanimações do motor e do indicador de processamento. */
+@keyframes flow-ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes flow-dot-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.flow-ring {
+  animation: flow-ring-spin 22s linear infinite;
+}
+
+.flow-dot {
+  animation: flow-dot-pulse 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-ring,
+  .flow-dot {
+    animation: none;
   }
 }

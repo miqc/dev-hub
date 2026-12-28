@@ -4,7 +4,7 @@ import Image from "next/image";
 
 /**
  * Avatar do herói: órbita, brilho, piso e faíscas animados.
- * Fonte única das animações — usada na home e no primeiro slide do deck da Embraer.
+ * Fonte única das animações — usada na home e no primeiro slide do deck de apresentação.
  */
 export function HeroPortrait({
   className = "",

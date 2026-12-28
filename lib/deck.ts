@@ -37,23 +37,15 @@ export type DeckSlide = {
   competences?: Competence[];
   /** Conhecimentos técnicos agrupados por área, com nível declarado. */
   tech?: TechGroup[];
-  /** Pilar escolhido entre os cinco, com os demais listados ao lado. */
-  pillarChoice?: { chosenId: string };
   /** Entrega profissional: o que foi construído, em blocos. */
   system?: { support: string; blocks: { label: string; detail: string }[] };
+  /** Diagrama do fluxo de automação de tráfego pago. */
+  flow?: FlowDiagram;
   /** Texto oficial do documento que define o que este eixo pede. */
   prompt?: string;
   /** Rótulo do espaço reservado; o conteúdo real ainda não existe. */
   empty?: string;
-  /** Conteúdo já preenchido de um eixo. Quando ausente, o slide mostra o espaço vazio. */
-  languages?: LanguageBlock[];
   place?: ResidenceBlock;
-};
-
-export type LanguageSkill = {
-  label: string;
-  /** Nível declarado, nas palavras do documento: básico, intermediário, avançado ou fluente. */
-  level: "Básico" | "Intermediário" | "Avançado" | "Fluente";
 };
 
 export type Internship = {
@@ -63,6 +55,33 @@ export type Internship = {
   duration: string;
   /** O que a duração significa, sem inventar o que a pessoa faz lá. */
   note: string;
+};
+
+export type FlowStageId =
+  | "planning"
+  | "preparation"
+  | "engine"
+  | "distribution"
+  | "monitoring"
+  | "optimization";
+
+/** Plataforma de destino da distribuição, com a marca usada só para cor e ícone. */
+export type FlowPlatform = {
+  name: string;
+  brand: "google" | "meta";
+  items: string[];
+};
+
+export type FlowStage = {
+  id: FlowStageId;
+  title: string;
+  items?: string[];
+  /** Presente apenas na etapa de distribuição. */
+  platforms?: FlowPlatform[];
+};
+
+export type FlowDiagram = {
+  stages: FlowStage[];
 };
 
 export type SkillLevel = "Básico" | "Intermediário" | "Avançado";
@@ -108,14 +127,6 @@ export type ResidenceBlock = {
   consequence: string;
 };
 
-/** Um idioma com o nível decomposto por habilidade. */
-export type LanguageBlock = {
-  name: string;
-  /** Resumo em uma linha, lido de relance. Ausente quando o nível é uniforme. */
-  summary?: string;
-  skills: LanguageSkill[];
-};
-
 /**
  * Experiência atual. Vive fora dos slides porque aparece em dois lugares:
  * na identidade (slide 1) e como contexto do eixo de Competências (slide 6).
@@ -123,52 +134,22 @@ export type LanguageBlock = {
 export const internship: Internship = {
   organization: "Prefeitura Municipal de São José dos Campos",
   city: "São José dos Campos · SP",
-  role: "Estagiário",
-  duration: "1 ano e 3 meses",
+  role: "Estagiário de Desenvolvimento",
+  duration: "Atual",
   note: "Em andamento",
 };
 
-/** Os 7 eixos da página 4, com o texto do próprio documento. */
+/** Os eixos da página 4, com o texto do próprio documento. */
 export const deckAxes: DeckSlide[] = [
-  {
-    id: "idioma",
-    seconds: 8,
-    blockIds: ["contribuicao"],
-    kind: "axis",
-    kicker: "Eixo 1 de 6",
-    headline: "Idioma",
-    prompt:
-      "Idiomas que possuo conhecimento e o nível de proficiência.",
-    languages: [
-      {
-        name: "Inglês",
-        summary: "Escrita e leitura intermediárias · Conversação básica",
-        skills: [
-          { label: "Escrita", level: "Intermediário" },
-          { label: "Leitura", level: "Intermediário" },
-          { label: "Conversação", level: "Básico" },
-        ],
-      },
-      {
-        name: "Espanhol",
-        summary: "Básico em todas as habilidades",
-        skills: [
-          { label: "Escrita", level: "Básico" },
-          { label: "Leitura", level: "Básico" },
-          { label: "Conversação", level: "Básico" },
-        ],
-      },
-    ],
-  },
   {
     id: "residencia",
     seconds: 5,
     blockIds: ["abertura"],
     kind: "axis",
-    kicker: "Eixo 2 de 6",
-    headline: "Residência",
+    kicker: "Eixo 1 de 4",
+    headline: "Sobre mim",
     prompt:
-      "Local onde eu moro atualmente.",
+      "Um pouco sobre minha vida pessoal.",
     place: {
       city: "São José dos Campos",
       region: "São Paulo · Brasil",
@@ -181,10 +162,10 @@ export const deckAxes: DeckSlide[] = [
     seconds: 15,
     blockIds: ["trajetoria"],
     kind: "axis",
-    kicker: "Eixo 3 de 6",
-    headline: "Projetos",
+    kicker: "Eixo 2 de 4",
+    headline: "Entregas",
     prompt:
-      "Projetos de minha autoria, acadêmicos ou pessoais, que mostram minhas habilidades técnicas e criativas.",
+      "Projetos de minha autoria, que mostram minhas habilidades técnicas e criativas.",
     projects: siteProjects.map((project) => ({
       name: project.name,
       what: project.summary.pt,
@@ -197,40 +178,29 @@ export const deckAxes: DeckSlide[] = [
   {
     id: "competencias",
     seconds: 25,
-    blockIds: ["trajetoria", "pilar"],
+    blockIds: ["trajetoria"],
     kind: "axis",
-    kicker: "Eixo 4 de 6",
-    headline: "Competências e habilidades",
+    kicker: "Eixo 3 de 4",
+    headline: "O que eu domino",
     prompt:
-      "Características que fazem parte da minha forma de agir e aprender.",
+      "Competências que eu possuo e como elas se manifestam no meu trabalho.",
     competences: [
       {
-        name: "Aprender rápido",
-        detail: "Facilidade para aprender e pegar o trabalho no dia a dia.",
+        name: "Automação de Software",
+        detail: "Aprendido na prática, no contexto real.",
       },
       {
-        name: "Pensar em produção",
-        detail: "Aprendido na prática, no contexto real do estágio na Prefeitura.",
+        name: "Integração com agentes de IA",
+        detail: "Com base em formação acadêmica e prática.",
       },
     ],
   },
   {
-    id: "pilar",
-    seconds: 40,
-    blockIds: ["pilar"],
-    kind: "axis",
-    kicker: "Eixo 5 de 6",
-    headline: "Pilar de cultura",
-    prompt:
-      "Pilar de cultura com o qual eu mais me identifiquei.",
-    pillarChoice: { chosenId: "simplicidade" },
-  },
-  {
     id: "tecnicos",
     seconds: 14,
-    blockIds: ["trajetoria", "embraer"],
+    blockIds: ["trajetoria", "dkf"],
     kind: "axis",
-    kicker: "Eixo 6 de 6",
+    kicker: "Eixo 4 de 4",
     headline: "Conhecimentos Técnicos",
     prompt:
       "Ferramentas e tecnologias que eu conheço e meu nível de conhecimento em cada uma delas.",
@@ -269,22 +239,22 @@ const internshipSlide: DeckSlide = {
   seconds: 35,
   blockIds: ["trajetoria"],
   kind: "system",
-  kicker: "Prefeitura de SJC",
-  headline: "Experiência de estágio",
+  kicker: "Experiências",
+  headline: "Experiência Profissional",
   system: {
-    support: "1 ano e 3 meses · em andamento",
+    support: "Um pouco da minha experiência.",
     blocks: [
       {
-        label: "Desenvolvimento de um sistema moderno do zero",
-        detail: "Backend e frontend construídos pelos estagiários, sem base de código anterior.",
+        label: "Desenvolvedor Freelancer",
+        detail: "Entrego soluções web e mobile, com foco em preço acessível, qualidade e prazo.",
       },
       {
-        label: "Migração do sistema legado para o novo",
-        detail: "Substituição do sistema em uso, sem interromper a operação da Prefeitura.",
+        label: "Prefeitura de São José dos Campos",
+        detail: "Estágio de Desenvolvimento, com foco em aplicações web e automação de processos.",
       },
       {
-        label: "Infraestrutura, deploy e produção",
-        detail: "Ambiente, publicação e sustentação, em time e em contato com stakeholders.",
+        label: "SaaS de Gestão de Projetos",
+        detail: "Desenvolvimento de funcionalidades e manutenção de sistema web para gestão de projetos.",
       },
     ],
   },
@@ -296,27 +266,87 @@ export const deckSlides: DeckSlide[] = [
     seconds: 15,
     blockIds: ["abertura"],
     kind: "identity",
-    kicker: "Etapa Dinâmica 2027",
+    kicker: "DKF Digital",
     eyebrow: "Olá, eu sou",
     headline: "Micael Leal",
-    support: "Estagiário de Desenvolvimento",
+    support: "Desenvolvedor de Software",
     education: [
       {
         course: "Inteligência Artificial",
         institution: "UNICIVE",
-        term: "1º semestre",
+        term: "Centro Universitário Cidade Verde",
       },
       {
         course: "Análise e Desenvolvimento de Sistemas",
         institution: "UNIP",
-        term: "4º semestre",
+        term: "Universidade Paulista",
       },
     ],
     internship: internship,
   },
-  ...deckAxes.slice(0, 2),
+  ...deckAxes.slice(0, 1),
   internshipSlide,
-  ...deckAxes.slice(2),
+  ...deckAxes.slice(1),
+  {
+    id: "fluxo-trafego",
+    seconds: 180,
+    blockIds: ["trajetoria"],
+    kind: "axis",
+    kicker: "Automação de tráfego pago",
+    headline: "Um exemplo do meu trabalho:",
+    prompt:
+      "Do planejamento ao ciclo de otimização, com distribuição automática entre Google Ads e Meta Ads.",
+    flow: {
+      stages: [
+        {
+          id: "planning",
+          title: "Planejamento",
+          items: ["Objetivos", "Público-alvo", "Segmentação"],
+        },
+        {
+          id: "preparation",
+          title: "Preparação",
+          items: ["Imagens", "Vídeos e textos", "Ofertas"],
+        },
+        {
+          id: "engine",
+          title: "Motor de automação",
+          items: [
+            "Recebimento de dados",
+            "Processamento",
+            "Regras e estratégias",
+            "Configuração automática",
+          ],
+        },
+        {
+          id: "distribution",
+          title: "Distribuição das campanhas",
+          platforms: [
+            {
+              name: "Google Ads",
+              brand: "google",
+              items: ["Criação", "Público", "Orçamento", "Publicação automática"],
+            },
+            {
+              name: "Meta Ads",
+              brand: "meta",
+              items: ["Criação", "Público", "Orçamento", "Publicação automática"],
+            },
+          ],
+        },
+        {
+          id: "monitoring",
+          title: "Monitoramento",
+          items: ["Análise de métricas", "Acompanhamento de ROI", "Detecção de anomalias", "Geração de relatórios"],
+        },
+        {
+          id: "optimization",
+          title: "Otimização inteligente",
+          items: ["Ajuste de lances", "Novos criativos", "Refinamento de público", "Resultados"],
+        },
+      ],
+    },
+  },
   {
     id: "fechamento",
     seconds: 8,
@@ -324,6 +354,6 @@ export const deckSlides: DeckSlide[] = [
     kind: "closing",
     kicker: "Fechamento",
     headline: "Obrigado!",
-    support: "Micael Leal · Estagiário de Desenvolvimento",
+    support: "Micael Leal · Desenvolvedor de Software",
   },
 ];
