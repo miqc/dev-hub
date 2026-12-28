@@ -8,13 +8,14 @@ const pt = {
     experience: "Experiência",
     contact: "Contato",
     menu: "Abrir menu",
+    embraer: "Embraer",
   },
   hero: {
     eyebrow: "Olá, eu sou",
     role: "Desenvolvedor de Software",
-    specialties: ["Full Stack", "Automação", "Clean Architecture"],
+    specialties: ["Full Stack", "Web", "Clean Architecture"],
     description:
-      "Transformo processos manuais em sistemas que rodam sozinhos — da arquitetura à última interação, com foco em automação, performance e clareza.",
+      "Transformo problemas complexos em experiências digitais rápidas, acessíveis e fáceis de usar — da arquitetura à última interação.",
     projectsCta: "Ver projetos",
     contactCta: "Vamos conversar",
     available: "Disponível para novos desafios",
@@ -27,7 +28,6 @@ const pt = {
     text: [
       "Sou desenvolvedor full stack apaixonado por construir produtos digitais que unem engenharia sólida e experiências intuitivas. Gosto de entender o problema antes de escrever a primeira linha de código.",
       "Meu trabalho é guiado por arquitetura limpa, colaboração e melhoria contínua — criando soluções que funcionam hoje e continuam fáceis de evoluir amanhã.",
-      "Automação é o fio que conecta tudo isso: gosto de entregar sistemas que eliminam trabalho manual e devolvem tempo para as pessoas.",
     ],
     stats: [
       { value: "Full Stack", label: "Visão ponta a ponta" },
@@ -43,9 +43,9 @@ const pt = {
   },
   projects: {
     eyebrow: "Projetos em destaque",
-    title: "Problemas reais, resolvidos com automação.",
+    title: "Alguns problemas que gostei de resolver.",
     description:
-      "Projetos selecionados com foco em automação, impacto real e decisões técnicas sólidas.",
+      "Projetos selecionados com foco em impacto, performance e boas decisões técnicas.",
     source: "Código fonte",
   },
   experience: {
@@ -59,21 +59,21 @@ const pt = {
         title: "Estágio na Prefeitura",
         org: "São José dos Campos · 1 ano e 3 meses",
         detail:
-          "Sistema de processos jurídicos construído do zero pelos estagiários, com migração do legado e um módulo de IA que automatiza a comparação de petições.",
+          "Sistema de processos jurídicos construído do zero pelos estagiários, com migração do legado e um módulo de IA em uso.",
       },
       {
         label: "Formação",
-        title: "Graduação em Inteligência Artificial",
-        org: "UNICIVE",
+        title: "Duas graduações em paralelo",
+        org: "UNIP · UNICIVE",
         detail:
-          "Fundamentos de IA aplicados na prática: machine learning, automação e sistemas inteligentes.",
+          "Análise e Desenvolvimento de Sistemas no último semestre, e Inteligência Artificial iniciando agora.",
       },
       {
         label: "Prática",
         title: "Projetos próprios e de cliente",
         org: "Sempre em andamento",
         detail:
-          "Um navegador escrito em Rust, um sistema de automação financeira para barbearia e um comparador de vetores para o setor jurídico.",
+          "Um navegador escrito em Rust, um sistema financeiro real e um comparador de vetores para o setor jurídico.",
       },
     ],
   },
@@ -106,13 +106,14 @@ const en: typeof pt = {
     experience: "Experience",
     contact: "Contact",
     menu: "Open menu",
+    embraer: "Embraer",
   },
   hero: {
     eyebrow: "Hello, I am",
     role: "Software Developer",
-    specialties: ["Full Stack", "Automation", "Clean Architecture"],
+    specialties: ["Full Stack", "Web", "Clean Architecture"],
     description:
-      "I turn manual processes into systems that run on their own — from architecture to the last interaction, focused on automation, performance, and clarity.",
+      "I turn complex problems into fast, accessible, and delightful digital experiences — from architecture to the last interaction.",
     projectsCta: "View projects",
     contactCta: "Let's talk",
     available: "Available for new challenges",
@@ -125,7 +126,6 @@ const en: typeof pt = {
     text: [
       "I'm a full stack developer passionate about building digital products that combine solid engineering with intuitive experiences. I like to understand the problem before writing the first line of code.",
       "My work is driven by clean architecture, collaboration, and continuous improvement — creating solutions that work today and remain easy to evolve tomorrow.",
-      "Automation connects it all: I like shipping systems that remove manual work and give people their time back.",
     ],
     stats: [
       { value: "Full Stack", label: "End-to-end vision" },
@@ -141,9 +141,9 @@ const en: typeof pt = {
   },
   projects: {
     eyebrow: "Featured projects",
-    title: "Real problems, solved with automation.",
+    title: "A few problems I enjoyed solving.",
     description:
-      "Selected work focused on automation, real impact, and sound technical decisions.",
+      "Selected work focused on impact, performance, and sound technical decisions.",
     source: "Source code",
   },
   experience: {
@@ -157,21 +157,21 @@ const en: typeof pt = {
         title: "Internship at City Hall",
         org: "São José dos Campos · 1 year 3 months",
         detail:
-          "Legal process system built from scratch by the interns, with legacy migration and an AI module that automates petition comparison.",
+          "Legal process system built from scratch by the interns, with legacy migration and an AI module in production.",
       },
       {
         label: "Education",
-        title: "Artificial Intelligence degree",
-        org: "UNICIVE",
+        title: "Two degrees in parallel",
+        org: "UNIP · UNICIVE",
         detail:
-          "AI fundamentals applied in practice: machine learning, automation, and intelligent systems.",
+          "Systems Analysis and Development in its final semester, and Artificial Intelligence starting now.",
       },
       {
         label: "Practice",
         title: "Personal and client projects",
         org: "Always in progress",
         detail:
-          "A browser written in Rust, a financial automation system for a barbershop, and a vector comparator for the legal field.",
+          "A browser written in Rust, a real financial system, and a vector comparator for the legal field.",
       },
     ],
   },

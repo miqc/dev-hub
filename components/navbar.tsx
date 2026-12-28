@@ -1,9 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, Plane, X } from "lucide-react";
 import { useLanguage } from "@/context/language-context";
 import { BrazilFlag, UnitedStatesFlag } from "@/components/ui/flags";
 
@@ -47,6 +48,14 @@ export function Navbar() {
         </div>
 
         <div className="flex items-center gap-2">
+          <Link
+            href="/embraer/slides"
+            aria-label={t.nav.embraer}
+            className="group inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-2 text-[10px] font-bold uppercase tracking-[.16em] text-slate-300 transition hover:border-blue-400/30 hover:bg-blue-500/10 hover:text-white sm:px-3.5"
+          >
+            <Plane size={13} aria-hidden="true" className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            <span className="hidden sm:inline">{t.nav.embraer}</span>
+          </Link>
           <div className="flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] p-1" role="group" aria-label="Language selector">
             {[
               { value: "pt" as const, name: "Português", Flag: BrazilFlag },
@@ -77,6 +86,10 @@ export function Navbar() {
               {links.map(([id, label]) => (
                 <a key={id} href={`${sectionPrefix}#${id}`} onClick={() => setOpen(false)} className="border-b border-white/5 py-4 text-sm font-medium text-slate-300 last:border-0">{label}</a>
               ))}
+              <Link href="/embraer/slides" onClick={() => setOpen(false)} className="mt-4 inline-flex items-center justify-center gap-2 rounded-xl border border-blue-400/30 bg-blue-500/15 px-4 py-3 text-sm font-bold text-blue-300">
+                <Plane size={16} aria-hidden="true" />
+                {t.nav.embraer}
+              </Link>
             </div>
           </motion.div>
         )}
